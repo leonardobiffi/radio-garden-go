@@ -24,8 +24,8 @@ var searchCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		params := &radiogarden.GetSearchParams{
 			Q:  searchOpts.Query,
-			S:  searchOpts.S,
-			Hl: searchOpts.Hl,
+			S:  &searchOpts.S,
+			Hl: &searchOpts.Hl,
 		}
 		res, err := client.GetSearchWithResponse(context.Background(), params)
 		if err != radiogarden.CheckResponse(res, err) {

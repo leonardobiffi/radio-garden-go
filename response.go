@@ -34,7 +34,7 @@ func EnsureStatus(res Response, status string) error {
 // EnsureStatusCode returns a non-nil error when the res StatusCode is not code.
 func EnsureStatusCode(res Response, code int) error {
 	if got := res.StatusCode(); got != code {
-		return fmt.Errorf("received status code %q (expected %q)", got, code)
+		return fmt.Errorf("received status code %d (expected %d)", got, code)
 	}
 
 	return nil
