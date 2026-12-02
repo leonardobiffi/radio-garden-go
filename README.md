@@ -50,7 +50,7 @@ Run the following commands to update the client:
 
 ```sh
 # install oapi-codegen (see below)
-$ go install github.com/deepmap/oapi-codegen/cmd/oapi-codegen
+$ go install github.com/deepmap/oapi-codegen/cmd/oapi-codegen@latest
 
 # generate the client
 $ go generate ./...
@@ -111,6 +111,41 @@ Flags:
 
 Use "radio-garden [command] --help" for more information about a command.
 ```
+
+### Search command examples
+
+The `search` command supports filtering and formatting options:
+
+```sh
+# Basic search (returns all types: channels, places, countries)
+$ radio-garden search -q "Kiss FM"
+
+# Search only radio stations (channels)
+$ radio-garden search -q "Kiss FM 92.5" --type channel
+
+# Search only places (cities, regions)
+$ radio-garden search -q "Brazil" --type place
+
+# Search only countries
+$ radio-garden search -q "Brazil" --type country
+
+# Filter by minimum relevance score (0.0-1.0)
+$ radio-garden search -q "Kiss FM 92.5" --type channel --min-score 0.9
+
+# Format output as pretty JSON
+$ radio-garden search -q "Kiss FM" --type channel -f
+
+# Use custom language and result type
+$ radio-garden search -q "Kiss FM" --lang en --size 1
+```
+
+Search flags:
+- `-q, --query` - Search query (required)
+- `-s, --size` - Result size/type (default: "1")
+- `-l, --lang` - Language code (default: "en")
+- `-t, --type` - Filter by type: `channel`, `place`, `country`
+- `-m, --min-score` - Minimum score threshold (0.0-1.0)
+- `-f, --format` - Pretty-print JSON output
 
 ## License
 

@@ -1,8 +1,10 @@
 package cmd
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
 
 	"github.com/spf13/cobra"
 
@@ -53,13 +55,27 @@ var client *radiogarden.ClientWithResponses
 func initClient() {
 	// Construct a client with automatic redirect following disabled to avoid
 	// downloading station audio streams via the station stream command.
+	// Add default headers to bypass Cloudflare.
 	c, err := radiogarden.NewClientWithResponses(
 		globalOpts.Server,
 		radiogarden.WithFollowRedirectsDisabled(),
+		radiogarden.WithRequestEditorFn(addDefaultHeaders),
 	)
 	cobra.CheckErr(err)
 
 	client = c
+}
+
+func addDefaultHeaders(ctx context.Context, req *http.Request) error {
+	req.Header.Set("User-Agent", "RadioGardenCLI/1.0")
+	req.Header.Set("Accept", "*/*")
+	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
+	req.Header.Set("Referer", "https://radio.garden/search")
+	req.Header.Set("Origin", "https://radio.garden")
+	req.Header.Set("Sec-Fetch-Dest", "empty")
+	req.Header.Set("Sec-Fetch-Mode", "cors")
+	req.Header.Set("Sec-Fetch-Site", "same-origin")
+	return nil
 }
 
 // print prints a string representation of v.
@@ -93,7 +109,7 @@ func render(v interface{}) (string, error) {
 
 // renderFormatted returns a formatted JSON string representation of v.
 func renderFormatted(v interface{}) (string, error) {
-	bs, err := json.MarshalIndent(v, "", " ")
+	bs, err := json.MarshalIndent(v, "", "\t")
 	if err != nil {
 		return "", err
 	}

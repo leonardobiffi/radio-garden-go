@@ -197,6 +197,13 @@ type SearchResult struct {
 		Title    *string `json:"title,omitempty"`
 		Type     *string `json:"type,omitempty"`
 		Url      *string `json:"url,omitempty"`
+		Page     *struct {
+			Url      string `json:"url"`
+			Type     string `json:"type"`
+			Title    string `json:"title"`
+			Subtitle string `json:"subtitle"`
+			Map      string `json:"map,omitempty"`
+		} `json:"page,omitempty"`
 	} `json:"_source,omitempty"`
 }
 
@@ -232,6 +239,10 @@ type Versioned struct {
 type GetSearchParams struct {
 	// Search query
 	Q string `json:"q"`
+	// Result size/type (e.g., "1" for stations)
+	S string `json:"s,omitempty"`
+	// Language code (e.g., "en")
+	Hl string `json:"hl,omitempty"`
 }
 
 func (t CountryPopularStations_Items_Item) AsChannelPlaceRef() (ChannelPlaceRef, error) {
