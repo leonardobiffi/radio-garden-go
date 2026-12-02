@@ -1,4 +1,4 @@
-module github.com/jonasrmichel/radio-garden-go
+module github.com/leonardobiffi/radio-garden-go
 
 go 1.27
 
