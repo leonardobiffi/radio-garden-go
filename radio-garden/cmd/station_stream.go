@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	radiogarden "github.com/jonasrmichel/radio-garden-go"
+	radiogarden "github.com/leonardobiffi/radio-garden-go"
 )
 
 // stationStreamCmd represents the station stream command.

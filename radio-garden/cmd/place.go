@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	radiogarden "github.com/jonasrmichel/radio-garden-go"
+	radiogarden "github.com/leonardobiffi/radio-garden-go"
 )
 
 // placeOpts contains the settings available for the place command.

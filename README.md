@@ -17,7 +17,7 @@ import (
 	"context"
 	"fmt"
 
-	radiogarden "github.com/jonasrmichel/radio-garden-go"
+	radiogarden "github.com/leonardobiffi/radio-garden-go"
 )
 
 func main() {
@@ -68,7 +68,7 @@ Run the following commands to install and run the `radio-garden` command line ap
 
 ```sh
 # install the radio-garden cli app
-$ go install github.com/jonasrmichel/radio-garden-go/radio-garden
+$ go install github.com/leonardobiffi/radio-garden-go/radio-garden
 
 # run the app
 $ radio-garden -h
@@ -136,5 +136,5 @@ The client and CLI tool in this project are released under the [Apache 2.0 Licen
 Radio Garden and its API are copyrighted by Radio Garden BV.
 
 [oapi-codegen]: https://github.com/oapi-codegen/oapi-codegen
-[radio-garden-openapi]: https://github.com/jonasrmichel/radio-garden-openapi
+[radio-garden-openapi]: https://github.com/leonardobiffi/radio-garden-openapi
 [OpenAPI]: https://www.openapis.org/

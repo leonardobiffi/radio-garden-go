@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	radiogarden "github.com/jonasrmichel/radio-garden-go"
+	radiogarden "github.com/leonardobiffi/radio-garden-go"
 )
 
 // globalOpts contains the globally available settings.
