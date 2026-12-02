@@ -68,7 +68,7 @@ Run the following commands to install and run the `radio-garden` command line ap
 
 ```sh
 # install the radio-garden cli app
-$ go install github.com/leonardobiffi/radio-garden-go/radio-garden
+$ go install github.com/leonardobiffi/radio-garden-go/radio-garden@latest
 
 # run the app
 $ radio-garden -h
